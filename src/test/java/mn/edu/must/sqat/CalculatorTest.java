@@ -65,6 +65,14 @@ class CalculatorTest {
     void divideTruncatesTowardZero() {
         assertEquals(-3, calc.divide(-7, 2));
         assertEquals(3, calc.divide(7, 2));
+        assertEquals(-3, calc.divide(7, -2));
+        assertEquals(3, calc.divide(-7, -2));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 нь int-ийн дүрмээр overflow")
+    void divideMinValueByMinusOneOverflows() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 
     @Test
